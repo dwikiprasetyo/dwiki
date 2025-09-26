@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Entry Data Siswa Baru - SMK Negeri 1 Purbalingga</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+            --dark-color: #1f2937;
+            --light-bg: #f3f4f6;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-warning {
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .table thead {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+        
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f8fafc;
+            transform: scale(1.01);
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+        }
+        
+        .search-box input {
+            padding-left: 45px;
+        }
+        
+        .badge-program {
+            font-size: 0.85rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+        
+        .custom-toast {
+            min-width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-mortarboard-fill me-2"></i>
+                SMK Negeri 1 Purbalingga
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="bi bi-house-door me-1"></i> Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showForm()"><i class="bi bi-person-plus me-1"></i> Tambah Siswa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-bar-chart me-1"></i> Laporan</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="stats-card animate__animated animate__fadeInLeft">
+                    <h5><i class="bi bi-people-fill me-2"></i>Total Siswa</h5>
+                    <h2 id="totalSiswa">0</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card animate__animated animate__fadeInUp" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <h5><i class="bi bi-calendar-check me-2"></i>Tahun Ajaran</h5>
+                    <h2>2024/2025</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card animate__animated animate__fadeInRight" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <h5><i class="bi bi-building me-2"></i>Jurusan</h5>
+                    <h2 id="totalJurusan">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div id="formSection" class="card mb-4 animate-fade-in" style="display: none;">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-person-plus-fill me-2"></i>Form Entry Data Siswa Baru</h4>
+            </div>
+            <div class="card-body">
+                <form id="studentForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nama" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">NISN <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nisn" required pattern="[0-9]{10}" title="NISN harus 10 digit angka">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tempat Lahir <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="tempatLahir" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tanggal Lahir <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="tanggalLahir" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
+                            <select class="form-select" id="jenisKelamin" required>
+                                <option value="">Pilih...</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Program Keahlian <span class="text-danger">*</span></label>
+                            <select class="form-select" id="programKeahlian" required>
+                                <option value="">Pilih...</option>
+                                <option value="Teknik Komputer dan Jaringan">Teknik Komputer dan Jaringan</option>
+                                <option value="Rekayasa Perangkat Lunak">Rekayasa Perangkat Lunak</option>
+                                <option value="Multimedia">Multimedia</option>
+                                <option value="Teknik Kendaraan Ringan">Teknik Kendaraan Ringan</option>
+                                <option value="Teknik Sepeda Motor">Teknik Sepeda Motor</option>
+                                <option value="Akuntansi">Akuntansi</option>
+                                <option value="Administrasi Perkantoran">Administrasi Perkantoran</option>
+                                <option value="Pemasaran">Pemasaran</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Alamat Lengkap <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="alamat" rows="2" required></textarea>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nomor Telepon <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="telepon" required pattern="[0-9]{10,13}" title="Nomor telepon harus 10-13 digit angka">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nama Ayah <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="namaAyah" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nama Ibu <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="namaIbu" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Pekerjaan Ayah <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="pekerjaanAyah" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Pekerjaan Ibu <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="pekerjaanIbu" required>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-secondary me-2" onclick="hideForm()">
+                            <i class="bi bi-x-circle me-1"></i>Batal
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i>Simpan Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Data Table Section -->
+        <div class="card animate-fade-in">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0"><i class="bi bi-table me-2"></i>Data Siswa Baru</h4>
+                <button class="btn btn-light" onclick="showForm()">
+                    <i class="bi bi-plus-circle me-1"></i>Tambah Siswa
+                </button>
+            </div>
+            <div class="card-body">
+                <!-- Search Box -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="search-box">
+                            <i class="bi bi-search"></i>
+                            <input type="text" class="form-control" id="searchInput" placeholder="Cari berdasarkan nama, NISN, atau program keahlian...">
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <button class="btn btn-success" onclick="exportData()">
+                            <i class="bi bi-download me-1"></i>Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NISN</th>
+                                <th>Nama Lengkap</th>
+                                <th>Program Keahlian</th>
+                                <th>Jenis Kelamin</th>
+                                <th>Telepon</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyState" class="text-center py-5" style="display: none;">
+                    <i class="bi bi-inbox display-1 text-muted"></i>
+                    <h4 class="mt-3 text-muted">Belum ada data siswa</h4>
+                    <p class="text-muted">Klik tombol "Tambah Siswa" untuk memulai</p>
+                    <button class="btn btn-primary" onclick="showForm()">
+                        <i class="bi bi-plus-circle me-1"></i>Tambah Siswa Pertama
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i>Edit Data Siswa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm">
+                        <input type="hidden" id="editIndex">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editNama" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">NISN <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editNisn" required pattern="[0-9]{10}">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tempat Lahir <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editTempatLahir" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tanggal Lahir <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="editTanggalLahir" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
+                                <select class="form-select" id="editJenisKelamin" required>
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Program Keahlian <span class="text-danger">*</span></label>
+                                <select class="form-select" id="editProgramKeahlian" required>
+                                    <option value="Teknik Komputer dan Jaringan">Teknik Komputer dan Jaringan</option>
+                                    <option value="Rekayasa Perangkat Lunak">Rekayasa Perangkat Lunak</option>
+                                    <option value="Multimedia">Multimedia</option>
+                                    <option value="Teknik Kendaraan Ringan">Teknik Kendaraan Ringan</option>
+                                    <option value="Teknik Sepeda Motor">Teknik Sepeda Motor</option>
+                                    <option value="Akuntansi">Akuntansi</option>
+                                    <option value="Administrasi Perkantoran">Administrasi Perkantoran</option>
+                                    <option value="Pemasaran">Pemasaran</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Alamat Lengkap <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="editAlamat" rows="2" required></textarea>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nomor Telepon <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="editTelepon" required pattern="[0-9]{10,13}">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nama Ayah <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editNamaAyah" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nama Ibu <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editNamaIbu" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Pekerjaan Ayah <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editPekerjaanAyah" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Pekerjaan Ibu <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editPekerjaanIbu" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="saveEdit()">
+                        <i class="bi bi-check-circle me-1"></i>Simpan Perubahan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-2"></i>Konfirmasi Hapus</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Apakah Anda yakin ingin menghapus data siswa ini?</p>
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong id="deleteStudentName"></strong>
+                    </div>
+                    <p class="text-muted mb-0">Tindakan ini tidak dapat dibatalkan.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                        <i class="bi bi-trash me-1"></i>Hapus Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Data storage
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+        let deleteIndex = -1;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            displayStudents();
+            updateStats();
+            
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                filterStudents(searchTerm);
+            });
+
+            // Form submission
+            document.getElementById('studentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addStudent();
+            });
+        });
+
+        // Show/hide form
+        function showForm() {
+            document.getElementById('formSection').style.display = 'block';
+            document.getElementById('studentForm').reset();
+            document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideForm() {
+            document.getElementById('formSection').style.display = 'none';
+        }
+
+        // Add student
+        function addStudent() {
+            const student = {
+                nama: document.getElementById('nama').value,
+                nisn: document.getElementById('nisn').value,
+                tempatLahir: document.getElementById('tempatLahir').value,
+                tanggalLahir: document.getElementById('tanggalLahir').value,
+                jenisKelamin: document.getElementById('jenisKelamin').value,
+                programKeahlian: document.getElementById('programKeahlian').value,
+                alamat: document.getElementById('alamat').value,
+                telepon: document.getElementById('telepon').value,
+                namaAyah: document.getElementById('namaAyah').value,
+                namaIbu: document.getElementById('namaIbu').value,
+                pekerjaanAyah: document.getElementById('pekerjaanAyah').value,
+                pekerjaanIbu: document.getElementById('pekerjaanIbu').value,
+                tanggalDaftar: new Date().toLocaleDateString('id-ID')
+            };
+
+            // Check for duplicate NISN
+            if (students.some(s => s.nisn === student.nisn)) {
+                showToast('NISN sudah terdaftar!', 'warning');
+                return;
+            }
+
+            students.push(student);
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            displayStudents();
+            updateStats();
+            hideForm();
+            showToast('Data siswa berhasil ditambahkan!', 'success');
+        }
+
+        // Display students
+        function displayStudents() {
+            const tbody = document.getElementById('studentTableBody');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (students.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            tbody.innerHTML = students.map((student, index) => `
+                <tr class="animate__animated animate__fadeIn">
+                    <td>${index + 1}</td>
+                    <td>${student.nisn}</td>
+                    <td>${student.nama}</td>
+                    <td>
+                        <span class="badge badge-program bg-primary">${student.programKeahlian}</span>
+                    </td>
+                    <td>${student.jenisKelamin}</td>
+                    <td>${student.telepon}</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm me-1" onclick="editStudent(${index})" title="Edit">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteStudent(${index})" title="Hapus">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Edit student
+        function editStudent(index) {
+            const student = students[index];
+            
+            document.getElementById('editIndex').value = index;
+            document.getElementById('editNama').value = student.nama;
+            document.getElementById('editNisn').value = student.nisn;
+            document.getElementById('editTempatLahir').value = student.tempatLahir;
+            document.getElementById('editTanggalLahir').value = student.tanggalLahir;
+            document.getElementById('editJenisKelamin').value = student.jenisKelamin;
+            document.getElementById('editProgramKeahlian').value = student.programKeahlian;
+            document.getElementById('editAlamat').value = student.alamat;
+            document.getElementById('editTelepon').value = student.telepon;
+            document.getElementById('editNamaAyah').value = student.namaAyah;
+            document.getElementById('editNamaIbu').value = student.namaIbu;
+            document.getElementById('editPekerjaanAyah').value = student.pekerjaanAyah;
+            document.getElementById('editPekerjaanIbu').value = student.pekerjaanIbu;
+            
+            new bootstrap.Modal(document.getElementById('editModal')).show();
+        }
+
+        // Save edit
+        function saveEdit() {
+            const index = document.getElementById('editIndex').value;
+            const editedNisn = document.getElementById('editNisn').value;
+            
+            // Check for duplicate NISN (excluding current student)
+            if (students.some((s, i) => i != index && s.nisn === editedNisn)) {
+                showToast('NISN sudah terdaftar!', 'warning');
+                return;
+            }
+            
+            students[index] = {
+                nama: document.getElementById('editNama').value,
+                nisn: editedNisn,
+                tempatLahir: document.getElementById('editTempatLahir').value,
+                tanggalLahir: document.getElementById('editTanggalLahir').value,
+                jenisKelamin: document.getElementById('editJenisKelamin').value,
+                programKeahlian: document.getElementById('editProgramKeahlian').value,
+                alamat: document.getElementById('editAlamat').value,
+                telepon: document.getElementById('editTelepon').value,
+                namaAyah: document.getElementById('editNamaAyah').value,
+                namaIbu: document.getElementById('editNamaIbu').value,
+                pekerjaanAyah: document.getElementById('editPekerjaanAyah').value,
+                pekerjaanIbu: document.getElementById('editPekerjaanIbu').value,
+                tanggalDaftar: students[index].tanggalDaftar
+            };
+            
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            displayStudents();
+            updateStats();
+            bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+            showToast('Data siswa berhasil diperbarui!', 'success');
+        }
+
+        // Delete student
+        function deleteStudent(index) {
+            deleteIndex = index;
+            document.getElementById('deleteStudentName').textContent = students[index].nama;
+            new bootstrap.Modal(document.getElementById('deleteModal')).show();
+        }
+
+        // Confirm delete
+        function confirmDelete() {
+            students.splice(deleteIndex, 1);
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            displayStudents();
+            updateStats();
+            bootstrap.Modal.getInstance(document.getElementById('deleteModal')).hide();
+            showToast('Data siswa berhasil dihapus!', 'success');
+        }
+
+        // Filter students
+        function filterStudents(searchTerm) {
+            const rows = document.querySelectorAll('#studentTableBody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalSiswa').textContent = students.length;
+            
+            // Count unique programs
+            const programs = new Set(students.map(s => s.programKeahlian));
+            document.getElementById('totalJurusan').textContent = programs.size;
+        }
+
+        // Export data
+        function exportData() {
+            if (students.length === 0) {
+                showToast('Tidak ada data untuk diekspor!', 'warning');
+                return;
+            }
+            
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "No,NISN,Nama Lengkap,Tempat Lahir,Tanggal Lahir,Jenis Kelamin,Program Keahlian,Alamat,Telepon,Nama Ayah,Nama Ibu,Pekerjaan Ayah,Pekerjaan Ibu,Tanggal Daftar\n"
+                + students.map((s, i) => 
+                    `${i+1},${s.nisn},"${s.nama}","${s.tempatLahir}",${s.tanggalLahir},${s.jenisKelamin},"${s.programKeahlian}","${s.alamat}",${s.telepon},"${s.namaAyah}","${s.namaIbu}","${s.pekerjaanAyah}","${s.pekerjaanIbu}",${s.tanggalDaftar}`
+                ).join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `data_siswa_smkn1_purbalingga_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('Data berhasil diekspor!', 'success');
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container');
+            const toastId = 'toast-' + Date.now();
+            
+            const bgClass = {
+                'success': 'bg-success',
+                'warning': 'bg-warning',
+                'danger': 'bg-danger',
+                'info': 'bg-info'
+            }[type] || 'bg-info';
+            
+            const icon = {
+                'success': 'bi-check-circle',
+                'warning': 'bi-exclamation-triangle',
+                'danger': 'bi-x-circle',
+                'info': 'bi-info-circle'
+            }[type] || 'bi-info-circle';
+            
+            const toastHTML = `
+                <div id="${toastId}" class="toast custom-toast ${bgClass} text-white" role="alert">
+                    <div class="toast-body d-flex align-items-center">
+                        <i class="bi ${icon} me-2"></i>
+                        <span>${message}</span>
+                        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+            
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+            toast.show();
+            
+            toastElement.addEventListener('hidden.bs.toast', () => {
+                toastElement.remove();
+            });
+        }
+    </script>
+</body>
+</html>
